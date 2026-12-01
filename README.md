@@ -72,7 +72,7 @@ You can find a more complete changelog [here](./CHANGELOG.md).
 
 # Building for Android
 
-Make sure you have the android build tools in your path, set `KEYSTORE_PATH`, `KEYSTORE_PASS`, `KEYSTORE_ALIAS` and `KEYSTORE_ALIAS_PASS` in `.env`, and run:
+Make sure you have the android build tools in your path, set `KEYSTORE_PATH`, `KEYSTORE_PASS`, `KEYSTORE_ALIAS` and `KEYSTORE_ALIAS_PASS` in your environment, and run:
 
 ```
 pnpm run release:android
