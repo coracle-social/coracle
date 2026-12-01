@@ -41,7 +41,7 @@
 
 <div class="flex flex-col gap-2">
   {#if comment}
-    <NoteContentKind1 note={{content: comment}} {showMedia} {showEntire} {depth}>
+    <NoteContentKind1 note={{...note, content: comment}} {showMedia} {showEntire} {depth}>
       <div slot="note-content" let:quote>
         <slot name="note-content" {quote} />
       </div>
