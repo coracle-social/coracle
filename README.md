@@ -78,6 +78,12 @@ Make sure you have the android build tools in your path, set `KEYSTORE_PATH`, `K
 pnpm run release:android
 ```
 
+To build the APK, push `master` with its tags, and publish to Zapstore with `zsp publish` in one step, run:
+
+```
+pnpm run release
+```
+
 # Customization
 
 Coracle is intended to be fully white-labeled by groups of various kinds. The following environment variables can be set in `.env` to customize Coracle's appearance and behavior:
