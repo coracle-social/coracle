@@ -1,5 +1,20 @@
 # Changelog
 
+# 0.6.43
+
+* Add NIP-51 bookmarks, with a bookmark action on notes and a Bookmarks collection on profiles
+* Add a Conversations tab to profiles
+* Show the people in a list on the list detail page
+* Order following and followers lists by web of trust score
+* Render NIP-73 external content ids as links
+* Offer a note search in global search results
+* Add relay.ditto.pub to default search relays
+* Fix read-only sessions being treated as able to sign
+* Fix zap splits to recipients without inbox relays
+* Fix clicking an open modal stacking a second copy
+* Serve NIP-05 with CORS headers so other clients can verify names
+* Block AI and scraper crawlers in robots.txt
+
 # 0.6.42
 
 * Add direct links to feeds, with a copy action in the feed editor
