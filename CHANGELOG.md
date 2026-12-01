@@ -1,5 +1,9 @@
 # Changelog
 
+# 0.6.44
+
+* Fix highlights with comments crashing when rendered
+
 # 0.6.43
 
 * Add NIP-51 bookmarks, with a bookmark action on notes and a Bookmarks collection on profiles

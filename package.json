@@ -1,7 +1,7 @@
 {
   "name": "coracle",
   "private": true,
-  "version": "0.6.43",
+  "version": "0.6.44",
   "type": "module",
   "packageManager": "pnpm@10.33.0",
   "scripts": {
