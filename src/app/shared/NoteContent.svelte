@@ -1,5 +1,5 @@
 <script lang="ts">
-  import {getContentWarning} from "src/util/nostr"
+  import {getContentWarning, highlightableKinds} from "src/util/nostr"
   import Button from "src/partials/Button.svelte"
   import NoteContentKind0 from "src/app/shared/NoteContentKind0.svelte"
   import NoteContentKind1 from "src/app/shared/NoteContentKind1.svelte"
@@ -39,9 +39,16 @@
   const ignoreWarning = () => {
     warning = null
   }
+
+  // Lets HighlightButton tell which note a text selection belongs to
+  $: highlightSource =
+    !warning && note.id && highlightableKinds.includes(note.kind) ? note.id : null
 </script>
 
-<div class:blur-sm={env.BLUR_CONTENT} class="overflow-hidden text-ellipsis">
+<div
+  class:blur-sm={env.BLUR_CONTENT}
+  class="overflow-hidden text-ellipsis"
+  data-highlight-source={highlightSource}>
   {#if warning}
     <div class="flex gap-2 text-neutral-300">
       <i class="fa fa-warning m-1" />

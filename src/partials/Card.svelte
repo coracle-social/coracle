@@ -34,6 +34,11 @@
       e.stopPropagation()
     }
 
+    // Releasing a text selection isn't a click, even if the pointer barely moved
+    if (window.getSelection()?.toString()) {
+      return
+    }
+
     const newClick = getClick(e)
 
     if (newClick && click) {
