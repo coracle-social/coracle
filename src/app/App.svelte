@@ -26,6 +26,7 @@
   import Routes from "src/app/Routes.svelte"
   import Nav from "src/app/Nav.svelte"
   import ForegroundButtons from "src/app/ForegroundButtons.svelte"
+  import HighlightButton from "src/app/HighlightButton.svelte"
   import About from "src/app/views/About.svelte"
   import Bech32Entity from "src/app/views/Bech32Entity.svelte"
   import ChannelCreate from "src/app/views/ChannelCreate.svelte"
@@ -38,6 +39,7 @@
   import FeedList from "src/app/views/FeedList.svelte"
   import GroupList from "src/app/views/GroupList.svelte"
   import Help from "src/app/views/Help.svelte"
+  import HighlightCreate from "src/app/views/HighlightCreate.svelte"
   import Home from "src/app/views/Home.svelte"
   import InviteAccept from "src/app/views/InviteAccept.svelte"
   import InviteCreate from "src/app/views/InviteCreate.svelte"
@@ -198,6 +200,12 @@
     },
   })
   router.register("/notes/:entity/label", LabelCreate, {
+    serializers: {
+      entity: asNote,
+    },
+  })
+  router.register("/notes/:entity/highlight", HighlightCreate, {
+    required: ["text"],
     serializers: {
       entity: asNote,
     },
@@ -456,6 +464,7 @@
     <Routes />
     {#key $pubkey}
       <ForegroundButtons />
+      <HighlightButton />
       <Nav />
       <Menu />
       <Toast />
