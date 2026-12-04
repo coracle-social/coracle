@@ -107,6 +107,7 @@
         const filters = [zapper.getResponseFilter(pubkey, id)]
 
         const res = await zapRequest.requestInvoice(zapper).catch(() => ({
+          event: undefined,
           invoice: undefined,
           error: "Could not request a Lightning invoice",
         }))
@@ -120,7 +121,8 @@
         }
 
         try {
-          await payInvoice(res.invoice)
+          // Passing the zap request along lets NWC wallets show the payment as a zap
+          await payInvoice(res.invoice, {nostr: res.event})
 
           const ctrl = new AbortController()
 
