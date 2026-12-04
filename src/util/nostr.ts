@@ -71,6 +71,7 @@ export const RELAY_FEEDS = 10012
 
 export const replyKinds = [NOTE, COMMENT]
 export const noteKinds = [...replyKinds, PICTURE_NOTE, LONG_FORM, HIGHLIGHT, POLL]
+export const highlightableKinds = [...replyKinds, LONG_FORM]
 export const reactionKinds = [REACTION, ZAP_RECEIPT] as number[]
 export const repostKinds = [REPOST, GENERIC_REPOST] as number[]
 export const headerlessKinds = [
