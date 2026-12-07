@@ -115,6 +115,15 @@
     } else {
       pressed = undefined
       selecting = true
+      selectedOnPointerDown = selected
+    }
+  }
+
+  // A click elsewhere that leaves the selection alone means the user has moved on from it
+  const onClick = (e: MouseEvent) => {
+    if (!button?.contains(e.target as Node) && selected === selectedOnPointerDown) {
+      selected = undefined
+      reposition()
     }
   }
 
@@ -140,6 +149,7 @@
   let button: HTMLElement
   let selected: Selected | undefined
   let pressed: Selected | undefined
+  let selectedOnPointerDown: Selected | undefined
   let position: Position | undefined
   let selecting = false
   let frame: number
@@ -166,6 +176,7 @@
   on:pointerdown={onPointerDown}
   on:pointerup={onPointerUp}
   on:pointercancel={onPointerUp}
+  on:click|capture={onClick}
   on:resize={reposition} />
 
 {#if position && (pressed || (selected && !selecting))}
