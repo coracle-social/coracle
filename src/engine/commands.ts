@@ -446,7 +446,14 @@ export const broadcastUserData = (relays: string[]) =>
 
 export const getWebLn = () => (window as any).webln
 
-export const payInvoice = async (invoice: string) => {
+// NWC wallets accept up to 4096 characters of payment metadata, and some fail the payment rather
+// than drop metadata that's too long. Counting bytes stays under the limit however it's measured.
+const NWC_METADATA_MAX_LENGTH = 4096
+
+const fitsNWCMetadata = (metadata: nwc.Nip47TransactionMetadata) =>
+  new TextEncoder().encode(JSON.stringify(metadata)).length <= NWC_METADATA_MAX_LENGTH
+
+export const payInvoice = async (invoice: string, metadata?: nwc.Nip47TransactionMetadata) => {
   const wallet = sessionWithMeta.get()?.wallet
 
   if (!wallet) {
@@ -454,7 +461,14 @@ export const payInvoice = async (invoice: string) => {
   }
 
   if (isNWCWallet(wallet)) {
-    return new nwc.NWCClient(wallet.info).payInvoice({invoice})
+    const request: nwc.Nip47PayInvoiceRequest = {invoice}
+
+    // Lets the wallet show what the payment was for, such as the zap it paid
+    if (metadata && fitsNWCMetadata(metadata)) {
+      request.metadata = metadata
+    }
+
+    return new nwc.NWCClient(wallet.info).payInvoice(request)
   } else if (isWebLNWallet(wallet)) {
     return getWebLn()
       .enable()
