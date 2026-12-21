@@ -1,5 +1,11 @@
 # Changelog
 
+# 0.6.45
+
+* Create highlights from selected text (NIP 84)
+* Send the zap request as payment metadata when zapping with a NWC wallet
+* Remove the unreachable relay.nsec.app from the default signer and DVM relays
+
 # 0.6.44
 
 * Fix highlights with comments crashing when rendered
