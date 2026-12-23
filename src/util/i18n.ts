@@ -92,6 +92,7 @@ export const currencyOptions = [
   {name: "Moroccan dirham", symbol: "DH", code: "MAD"},
   {name: "Mozambican metical", symbol: "Mt", code: "MZN"},
   {name: "Namibian dollar", symbol: "$", code: "NAD"},
+  {name: "Nano", symbol: "Ӿ", code: "XNO"},
   {name: "Nepalese rupee", symbol: "Re", code: "NPR"},
   {name: "Netherlands Antillean guilder", symbol: "ƒ", code: "ANG"},
   {name: "New Taiwan dollar", symbol: "$", code: "TWD"},

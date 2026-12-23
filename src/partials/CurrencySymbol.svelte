@@ -7,5 +7,5 @@
 {#if code.match(/^sats?$/i)}
   <span style="font-family: Satoshis; font-size: 1.2em;">!</span>
 {:else}
-  {currencyOptions.find(c => c.code)?.symbol || code}
+  {currencyOptions.find(c => c.code === code)?.symbol || code}
 {/if}
