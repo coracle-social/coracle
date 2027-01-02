@@ -45,7 +45,7 @@
   }
 
   const setNaddr = (event: TrustedEvent) => {
-    naddr = Address.from(address, Array.from($app.tracker.getRelays(event.id))).toNaddr()
+    naddr = Address.from(address, Array.from($app.repository.tracker.getRelays(event.id))).toNaddr()
 
     resolveRelays([seen(event)])
       .then(urls => {

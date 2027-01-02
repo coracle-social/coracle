@@ -64,12 +64,12 @@
   const scrollToBottom = () => element.scrollIntoView({behavior: "smooth", block: "end"})
 
   const stickToBottom = async () => {
-    const lastMessage = max(pluck<number>("created_at", groupedMessages))
+    const lastMessage = max(pluck("created_at", groupedMessages))
     const shouldStick = element?.scrollTop > -200
 
     if (shouldStick) {
       scrollToBottom()
-    } else if (lastMessage < max(pluck<number>("created_at", groupedMessages))) {
+    } else if (lastMessage < max(pluck("created_at", groupedMessages))) {
       showNewMessages = true
     }
   }

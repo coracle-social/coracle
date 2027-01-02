@@ -91,6 +91,12 @@
         showWarning(`Received error from signer: ${errorResponse.error}`)
       } else if (errorResponse) {
         console.error(errorResponse)
+
+        if (errorResponse.result === "ack") {
+          showWarning("That signer only returned a legacy ack response, so connecting is unsafe")
+        } else {
+          showWarning(`Received an unexpected response from signer: ${errorResponse.result}`)
+        }
       }
     }
 

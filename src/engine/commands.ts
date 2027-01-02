@@ -57,11 +57,11 @@ import {appDataKeys, RELAY_FEEDS, tagsFromIMeta} from "src/util/nostr"
 
 // Helpers
 
-const getUserEvent = (kind: number) => {
+const getUserEvent = async (kind: number) => {
   const $app = app.get()
 
   return $app.user
-    ? first($app.repository.query([{kinds: [kind], authors: [$app.user.pubkey]}]))
+    ? first(await $app.repository.query([{kinds: [kind], authors: [$app.user.pubkey]}]))
     : undefined
 }
 
@@ -182,7 +182,8 @@ export type DeletionParams = {
 
 export const publishDeletion = async ({kind, id, address}: DeletionParams) => {
   const $repository = app.get().repository
-  const event = (id && $repository.getEvent(id)) || (address && $repository.getEvent(address))
+  const event =
+    (id && (await $repository.getEvent(id))) || (address && (await $repository.getEvent(address)))
 
   if (event) {
     return deleteEvent(event)
@@ -244,7 +245,7 @@ export const removeFeedFavorite = async (address: string) =>
 
 export const setRelayFeeds = async (urls: string[]) => {
   const kind = userListKind(RELAY_FEEDS)
-  const event = getUserEvent(RELAY_FEEDS)
+  const event = await getUserEvent(RELAY_FEEDS)
   const eventWriter = writer(kind, event ? await reader(kind)(event) : undefined)
     .dropPublic(t => ["r", "relay"].includes(t[0]))
     .addPublic(...urls.map(url => ["relay", url]))
@@ -430,7 +431,7 @@ const broadcast = async (kinds: number[], relays: string[]) => {
     return
   }
 
-  for (const event of $app.repository.query([{kinds, authors: [$app.user.pubkey]}])) {
+  for (const event of await $app.repository.query([{kinds, authors: [$app.user.pubkey]}])) {
     if (isSignedEvent(event)) {
       publisher.get().publish({event, relays})
     }

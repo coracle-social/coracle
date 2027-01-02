@@ -48,8 +48,8 @@ importers:
         specifier: ^1.9.7
         version: 1.9.7
       '@pomade/core':
-        specifier: ^0.3.3
-        version: 0.3.3(@frostr/bifrost@1.0.7(typescript@5.5.4))(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(@welshman/net@0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0))(@welshman/signer@0.13.0(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(@welshman/net@0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0))(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(nostr-tools@2.23.0(typescript@5.5.4)))(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(nostr-tools@2.23.0(typescript@5.5.4))
+        specifier: ^0.3.4
+        version: 0.3.4(aef1243976bb17d84e12a03235a53406)
       '@sveltejs/vite-plugin-svelte':
         specifier: ^3.1.2
         version: 3.1.2(svelte@4.2.19)(vite@5.4.18(@types/node@22.15.12)(terser@5.51.2))
@@ -63,35 +63,35 @@ importers:
         specifier: ^0.2.6
         version: 0.2.6
       '@welshman/app':
-        specifier: ^0.13.0
-        version: 0.13.0(9fb84382ebcb6c0571253e4af3c277a8)
+        specifier: ^0.16.3
+        version: 0.16.3(4052e5c37d73a6e8526b3d7d4d1e0678)
       '@welshman/content':
-        specifier: ^0.13.0
-        version: 0.13.0(nostr-tools@2.23.0(typescript@5.5.4))
+        specifier: ^0.16.3
+        version: 0.16.3(nostr-tools@2.23.0(typescript@5.5.4))
       '@welshman/domain':
-        specifier: ^0.13.0
-        version: 0.13.0(a5b9f0d42a14461dcbedd2152610be13)
+        specifier: ^0.16.3
+        version: 0.16.3(077a95684992cfd39d8414e55c1f0b29)
       '@welshman/editor':
-        specifier: ^0.13.0
-        version: 0.13.0(0459a79841e8615b6c125135825bdf1a)
+        specifier: ^0.16.3
+        version: 0.16.3(df0aaef3fff630b3611b8ed02e385656)
       '@welshman/feeds':
-        specifier: ^0.13.0
-        version: 0.13.0(@welshman/lib@0.13.0)(@welshman/net@0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0))(@welshman/signer@0.13.0(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(@welshman/net@0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0))(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(nostr-tools@2.23.0(typescript@5.5.4)))(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))
+        specifier: ^0.16.3
+        version: 0.16.3(2a2cb9e7f3291cb892f7e20af4fa1b2d)
       '@welshman/lib':
-        specifier: ^0.13.0
-        version: 0.13.0
+        specifier: ^0.16.3
+        version: 0.16.3
       '@welshman/net':
-        specifier: ^0.13.0
-        version: 0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0)
+        specifier: ^0.16.3
+        version: 0.16.3(@welshman/lib@0.16.3)(@welshman/store@0.16.3(@welshman/lib@0.16.3)(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4))))(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0)
       '@welshman/signer':
-        specifier: ^0.13.0
-        version: 0.13.0(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(@welshman/net@0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0))(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(nostr-tools@2.23.0(typescript@5.5.4))
+        specifier: ^0.16.3
+        version: 0.16.3(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(@welshman/net@0.16.3(@welshman/lib@0.16.3)(@welshman/store@0.16.3(@welshman/lib@0.16.3)(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4))))(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0))(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4)))(nostr-tools@2.23.0(typescript@5.5.4))
       '@welshman/store':
-        specifier: ^0.13.0
-        version: 0.13.0(@welshman/lib@0.13.0)(@welshman/net@0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0))(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(svelte@4.2.19)
+        specifier: ^0.16.3
+        version: 0.16.3(@welshman/lib@0.16.3)(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4)))
       '@welshman/util':
-        specifier: ^0.13.0
-        version: 0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4))
+        specifier: ^0.16.3
+        version: 0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4))
       autoprefixer:
         specifier: ^10.4.21
         version: 10.4.21(postcss@8.5.3)
@@ -761,9 +761,6 @@ packages:
   '@babel/types@7.29.8':
     resolution: {integrity: sha512-Vj1jF3cPfxg7OAfoI7QnVKLoILlm2JF9pnVHrX8qx7AHMiYWT+NDAA7jChlNgRS4WTLc/fD1lXLmPixluj+3Gg==}
     engines: {node: '>=6.9.0'}
-
-  '@braintree/sanitize-url@7.1.2':
-    resolution: {integrity: sha512-jigsZK+sMF/cuiB7sERuo9V7N9jx+dhmHHnQyDSVdpZwVutaBu7WvNYqMDLSgFgfB30n452TP3vjDAvFC973mA==}
 
   '@canvas/image-data@1.0.0':
     resolution: {integrity: sha512-BxOqI5LgsIQP1odU5KMwV9yoijleOPzHL18/YvNqF9KFSGF2K/DLlYAbDQsWqd/1nbaFuSkYD/191dpMtNh4vw==}
@@ -1445,11 +1442,24 @@ packages:
   '@jridgewell/trace-mapping@0.3.9':
     resolution: {integrity: sha512-3Belt6tdc8bPgAtbcmdtNJlirVoTmEb5e2gC94PnkwEW9jI6CAHUeoG85tjWP5WquqfavoMtMwiG4P926ZKKuQ==}
 
+  '@lezer/common@1.5.7':
+    resolution: {integrity: sha512-3+3PN+M/3xSjrlQz8/wBPOl+JYGJ+G37ZszHfnhphFwj41qPUPxsz4WEic3ZyVpL23rX1qefaGqz0lA7jGUqwg==}
+
+  '@lezer/highlight@1.2.5':
+    resolution: {integrity: sha512-O1GMVKgtf5YspFaRzpmqkVgMtIk2HG9uMAbH6wdAIdNh3TVzCsch/+cRi+6l2//UGDKe6NB9BW3cvuR5ezMQ0w==}
+
+  '@lezer/markdown@1.8.3':
+    resolution: {integrity: sha512-rI5BN6IpWmigtUPwvWvFck8/nptMhyYshEKCnyponMu8B+lBlt1d9rMbwHm4ejS+wd1fwd6P7hgAWZirfZ1lYg==}
+
   '@lightninglabs/lnc-core@0.3.2-alpha':
     resolution: {integrity: sha512-H6tG+X9txCIdxTR+GPsbImzP2Juo+6Uvq/Ipaijd7xPISzgEU4J4GNE5PEHuIZqbnBo1RmpuXnFG6dmsl3PTzQ==}
 
   '@lightninglabs/lnc-web@0.3.2-alpha':
     resolution: {integrity: sha512-3aCBugBf0NzczpJqmHn03Oq2Ju9W5n0+nOdAe+Y/Zhf6YLXdqG1PTJ2J+7TXncpiogfPYDCw95tVQqSi4Zi/ZA==}
+
+  '@metrichor/jmespath@0.3.1':
+    resolution: {integrity: sha512-X/S90FG+VlEWGNEptEpZ15QN7h9aRhdOZm3yjE4lHItig8lSpJbmYDqAPo3iKc4CjUGfUSv4z+VhKrFw6iHBMg==}
+    engines: {node: '>=10.0.0'}
 
   '@noble/ciphers@0.5.3':
     resolution: {integrity: sha512-B0+6IIHiqEs3BPMT0hcRmHvEj2QHOLu+uwt+tqDDeVd0oyVzh7BPrDcPjRnV1PV/5LaknXJJQvOuRGR0zQJz+w==}
@@ -1566,8 +1576,8 @@ packages:
     resolution: {integrity: sha512-+1VkjdD0QBLPodGrJUeqarH8VAIvQODIbwh9XpP5Syisf7YoQgsJKPNFoqqLQlu+VQ/tVSshMR6loPMn8U+dPg==}
     engines: {node: '>=14'}
 
-  '@pomade/core@0.3.3':
-    resolution: {integrity: sha512-lpLOQbdA1mf2JLmlY51IXvckw7y1BzDH5lPVW7/4ZcZXJcMHoVwx+jsUHsBIudNdzku1bjqDG2s8XWT6CotHyg==}
+  '@pomade/core@0.3.4':
+    resolution: {integrity: sha512-yjTEVuLClU7i5ghGL4zvTzre+mMWXOqB+2bp/2ws6MvHTeXhptFQqNh9J4TUVlMdrIQOajGyzClu5ASpALPJhg==}
     engines: {node: '>=12.0.0'}
     peerDependencies:
       '@frostr/bifrost': ^1.0.7
@@ -2037,36 +2047,35 @@ packages:
   '@vitest/utils@2.1.9':
     resolution: {integrity: sha512-v0psaMSkNJ3A2NMrUEHFRzJtDPFn+/VWZ5WxImB21T9fjucJRmS7xCS3ppEnARb9y11OAzaD+P2Ps+b+BGX5iQ==}
 
-  '@welshman/app@0.13.0':
-    resolution: {integrity: sha512-csY1PlUUI0ZMdlnXkul5ycWHXC4vR96CNEJos2qy2Fy63VWg82AD7mURQFB5qZG7wR+AOu0qD8qNkyAnUJbFiw==}
+  '@welshman/app@0.16.3':
+    resolution: {integrity: sha512-Pc20m5Gx4bpEFY4yBS3nJVZfjdHtA18+U/beemnaFuLQOLXXEYgQ86g68ve4k3mpySyC8xj2pjmT/WEbS+Xslg==}
     peerDependencies:
-      '@pomade/core': ^0.3.3
-      '@welshman/domain': 0.13.0
-      '@welshman/feeds': 0.13.0
-      '@welshman/lib': 0.13.0
-      '@welshman/net': 0.13.0
-      '@welshman/signer': 0.13.0
-      '@welshman/store': 0.13.0
-      '@welshman/util': 0.13.0
-      svelte: ^4.0.0 || ^5.0.0
+      '@pomade/core': ^0.3.4
+      '@welshman/domain': 0.16.3
+      '@welshman/feeds': 0.16.3
+      '@welshman/lib': 0.16.3
+      '@welshman/net': 0.16.3
+      '@welshman/signer': 0.16.3
+      '@welshman/store': 0.16.3
+      '@welshman/util': 0.16.3
 
-  '@welshman/content@0.13.0':
-    resolution: {integrity: sha512-M/dyNGSchnCqucDDXuRkQHEXLUsCTYflSmjG+FkGlJtNWS7Wk0/uaYGsJs6a9DOMEFzGVIbOfpfHHXtrPH1jCg==}
+  '@welshman/content@0.16.3':
+    resolution: {integrity: sha512-C7ow+H7f6XMBz7y3SjbNJlcl0+8nRVfQSSo+6zUbcbeHsWcxMUrOLVFGQGlSQ37kzo3z6T1u/yyKQJo9guZ10w==}
     peerDependencies:
       nostr-tools: ^2.22.0
 
-  '@welshman/domain@0.13.0':
-    resolution: {integrity: sha512-+y3ODmiZR2KuF/sYNDCcKzuveOGDtm9bJcY34+bd0QVcdrmNkL97BVVPDGkz2Fv5oJt5OjZLgk6guSMBsO7NHA==}
+  '@welshman/domain@0.16.3':
+    resolution: {integrity: sha512-gMLZlyZlKpSntgdVr3UbUqhBstbMRHWnq1QOWs2AwGvCBzxz9exysrUXpZLBghD+pgzBXyJ8avkqUDCJmUx+iQ==}
     peerDependencies:
-      '@welshman/feeds': 0.13.0
-      '@welshman/lib': 0.13.0
-      '@welshman/net': 0.13.0
-      '@welshman/signer': 0.13.0
-      '@welshman/util': 0.13.0
+      '@welshman/feeds': 0.16.3
+      '@welshman/lib': 0.16.3
+      '@welshman/net': 0.16.3
+      '@welshman/signer': 0.16.3
+      '@welshman/util': 0.16.3
       nostr-tools: ^2.22.0
 
-  '@welshman/editor@0.13.0':
-    resolution: {integrity: sha512-yzXwEc6++vNlSZvC2JFJtPf7zskVSC0pHAXzF9KajvWVGld18WX1YpQYMYaAlLMBgMjVv7fxlCH9Su8LskIyVw==}
+  '@welshman/editor@0.16.3':
+    resolution: {integrity: sha512-eIDnjRBw75HOjxfK7GkbkIdkgsTAGB/ZkPeSlWL+ajdhVYzhX5Xa1VVkP7+kUHu8Z9YFPOK9q5Fky2HXgJiGzQ==}
     peerDependencies:
       '@tiptap/core': ^2.11.7
       '@tiptap/extension-code': ^2.11.7
@@ -2081,52 +2090,56 @@ packages:
       '@tiptap/extension-text': ^2.11.7
       '@tiptap/pm': ^2.11.7
       '@tiptap/suggestion': ^2.11.7
-      '@welshman/lib': 0.13.0
-      '@welshman/util': 0.13.0
+      '@welshman/lib': 0.16.3
+      '@welshman/util': 0.16.3
       nostr-editor: ^1.1.2
       nostr-tools: ^2.22.0
 
-  '@welshman/feeds@0.13.0':
-    resolution: {integrity: sha512-l+CWPtCaFA9rTh2CIO/ZbGMUXErIiUac3Ff1Z4S/EKMYs8T+p9nZj9NIacTDeTXUL1I+vJI2Uio64CD9IfuKVw==}
+  '@welshman/feeds@0.16.3':
+    resolution: {integrity: sha512-vVz7A1j9gK/JTR9l1xca0FvbR0thsvl6yzo2YUteEPHjyX4Xi6fu+2fMCJKVdN9lNWzZnQNklK1pZ2tUI3pXow==}
     peerDependencies:
-      '@welshman/lib': 0.13.0
-      '@welshman/net': 0.13.0
-      '@welshman/signer': 0.13.0
-      '@welshman/util': 0.13.0
+      '@welshman/lib': 0.16.3
+      '@welshman/net': 0.16.3
+      '@welshman/signer': 0.16.3
+      '@welshman/store': 0.16.3
+      '@welshman/util': 0.16.3
 
-  '@welshman/lib@0.13.0':
-    resolution: {integrity: sha512-l0rmW0qclVO+u5vNtnxHS0j64xt1XxMeCXypGQTzQxINhJ6Jm2TSxLl6l/pMaWUuj98yPE4pglRKtOYZFL/KMA==}
+  '@welshman/lib@0.16.3':
+    resolution: {integrity: sha512-nqs02sxvZ6RSdM4xGu84nV1vFG5TuKuQBjOABaHhoviWDJxwVFecjADZnlHuauYi0RBXz4N25/NlPihDqZYJ6g==}
     engines: {node: '>=12.0.0'}
 
-  '@welshman/net@0.13.0':
-    resolution: {integrity: sha512-kf3cd2+xgL8zxOcdLX1Q1TJ2qz+RrBycbacdVju5MYhcvB/ad2cwdhPNbZG4rr4/sXdzYoVNFT3Bp0XZ9QjVEg==}
+  '@welshman/net@0.16.3':
+    resolution: {integrity: sha512-AUJ1qeEEqk0XPuZj8IYVOT4jhSJWO92Dq27vSxyKIVlDEeFhPSct7lE/KSqjkIfOW/jBT0cIL9T17ku/QhiAYA==}
     peerDependencies:
-      '@welshman/lib': 0.13.0
-      '@welshman/util': 0.13.0
+      '@welshman/lib': 0.16.3
+      '@welshman/store': 0.16.3
+      '@welshman/util': 0.16.3
 
-  '@welshman/signer@0.13.0':
-    resolution: {integrity: sha512-pMHiFA0XOffw6LErcLTMA49MnbIGO0AarCw9GdehOfKQ/afTVI7qYR5l/Ph8H2MmCy7Sp18RsRnfbvudk/j4kg==}
+  '@welshman/signer@0.16.3':
+    resolution: {integrity: sha512-W7du4ze0uFhfhZLct85f+cZ80BoI8rzYWBxIwq/eE0l7KZnA/lA0u5mvfWaukBkhD5bXrlNLNXKTU+VUk+7wlw==}
     peerDependencies:
       '@noble/hashes': ~2.0.1
-      '@welshman/lib': 0.13.0
-      '@welshman/net': 0.13.0
-      '@welshman/util': 0.13.0
+      '@welshman/lib': 0.16.3
+      '@welshman/net': 0.16.3
+      '@welshman/util': 0.16.3
       nostr-tools: ^2.22.0
 
-  '@welshman/store@0.13.0':
-    resolution: {integrity: sha512-1eqSk5dmMTIwMUTMjm8hs7E9dgu6ZFKtUXdY9dgzJAm8Ys2dX2CBmoLmpnpyBIanTl7FBSpFxolZ2eXjLo5vcg==}
+  '@welshman/store@0.16.3':
+    resolution: {integrity: sha512-pHvkk/+rbB/xa8yQJsIatuCfHRNYS4PKg/1zpPRDl6EXnGIvIu4jJU4pbnmsF23mINY8Ov9XH+7p2OI9QyhfiA==}
     peerDependencies:
-      '@welshman/lib': 0.13.0
-      '@welshman/net': 0.13.0
-      '@welshman/util': 0.13.0
-      svelte: ^4.0.0 || ^5.0.0
+      '@sqlite.org/sqlite-wasm': ^3.53.4-build1
+      '@welshman/lib': 0.16.3
+      '@welshman/util': 0.16.3
+    peerDependenciesMeta:
+      '@sqlite.org/sqlite-wasm':
+        optional: true
 
-  '@welshman/util@0.13.0':
-    resolution: {integrity: sha512-hwzwZ0bo+bVJ7xUEkxHNr71Wbp1n2oyyoPf6EmQNYnxT2Z43BVxBOxZmBdeDCBX0EUZhQPc1VIIBM7hIGjWaXw==}
+  '@welshman/util@0.16.3':
+    resolution: {integrity: sha512-ElwR0NckvK44Fh79dYm0x1TBu+4+neOjwLIBEBCS6WxQsnCZ+63eFnMj3BgH8/pYF20o8Pa6Dn5uDyhfxYjPAA==}
     peerDependencies:
       '@noble/curves': ~2.0.1
       '@noble/hashes': ~2.0.1
-      '@welshman/lib': 0.13.0
+      '@welshman/lib': 0.16.3
       nostr-tools: ^2.22.0
 
   '@xml-tools/parser@1.0.11':
@@ -6338,8 +6351,6 @@ snapshots:
       '@babel/helper-string-parser': 7.29.7
       '@babel/helper-validator-identifier': 7.29.7
 
-  '@braintree/sanitize-url@7.1.2': {}
-
   '@canvas/image-data@1.0.0': {}
 
   '@capacitor-community/safe-area@8.0.1(@capacitor/core@8.1.0)':
@@ -6983,12 +6994,25 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.0
 
+  '@lezer/common@1.5.7': {}
+
+  '@lezer/highlight@1.2.5':
+    dependencies:
+      '@lezer/common': 1.5.7
+
+  '@lezer/markdown@1.8.3':
+    dependencies:
+      '@lezer/common': 1.5.7
+      '@lezer/highlight': 1.2.5
+
   '@lightninglabs/lnc-core@0.3.2-alpha': {}
 
   '@lightninglabs/lnc-web@0.3.2-alpha':
     dependencies:
       '@lightninglabs/lnc-core': 0.3.2-alpha
       crypto-js: 4.2.0
+
+  '@metrichor/jmespath@0.3.1': {}
 
   '@noble/ciphers@0.5.3': {}
 
@@ -7139,15 +7163,15 @@ snapshots:
   '@pkgjs/parseargs@0.11.0':
     optional: true
 
-  '@pomade/core@0.3.3(@frostr/bifrost@1.0.7(typescript@5.5.4))(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(@welshman/net@0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0))(@welshman/signer@0.13.0(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(@welshman/net@0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0))(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(nostr-tools@2.23.0(typescript@5.5.4)))(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(nostr-tools@2.23.0(typescript@5.5.4))':
+  '@pomade/core@0.3.4(aef1243976bb17d84e12a03235a53406)':
     dependencies:
       '@frostr/bifrost': 1.0.7(typescript@5.5.4)
       '@noble/hashes': 2.4.0
       '@peculiar/x509': 1.14.3
-      '@welshman/lib': 0.13.0
-      '@welshman/net': 0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0)
-      '@welshman/signer': 0.13.0(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(@welshman/net@0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0))(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(nostr-tools@2.23.0(typescript@5.5.4))
-      '@welshman/util': 0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4))
+      '@welshman/lib': 0.16.3
+      '@welshman/net': 0.16.3(@welshman/lib@0.16.3)(@welshman/store@0.16.3(@welshman/lib@0.16.3)(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4))))(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0)
+      '@welshman/signer': 0.16.3(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(@welshman/net@0.16.3(@welshman/lib@0.16.3)(@welshman/store@0.16.3(@welshman/lib@0.16.3)(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4))))(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0))(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4)))(nostr-tools@2.23.0(typescript@5.5.4))
+      '@welshman/util': 0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4))
       cbor-x: 1.6.6
       hash-wasm: 4.12.0
       nostr-tools: 2.23.0(typescript@5.5.4)
@@ -7645,35 +7669,34 @@ snapshots:
       loupe: 3.1.3
       tinyrainbow: 1.2.0
 
-  '@welshman/app@0.13.0(9fb84382ebcb6c0571253e4af3c277a8)':
+  '@welshman/app@0.16.3(4052e5c37d73a6e8526b3d7d4d1e0678)':
     dependencies:
-      '@pomade/core': 0.3.3(@frostr/bifrost@1.0.7(typescript@5.5.4))(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(@welshman/net@0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0))(@welshman/signer@0.13.0(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(@welshman/net@0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0))(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(nostr-tools@2.23.0(typescript@5.5.4)))(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(nostr-tools@2.23.0(typescript@5.5.4))
-      '@welshman/domain': 0.13.0(a5b9f0d42a14461dcbedd2152610be13)
-      '@welshman/feeds': 0.13.0(@welshman/lib@0.13.0)(@welshman/net@0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0))(@welshman/signer@0.13.0(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(@welshman/net@0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0))(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(nostr-tools@2.23.0(typescript@5.5.4)))(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))
-      '@welshman/lib': 0.13.0
-      '@welshman/net': 0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0)
-      '@welshman/signer': 0.13.0(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(@welshman/net@0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0))(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(nostr-tools@2.23.0(typescript@5.5.4))
-      '@welshman/store': 0.13.0(@welshman/lib@0.13.0)(@welshman/net@0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0))(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(svelte@4.2.19)
-      '@welshman/util': 0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4))
+      '@pomade/core': 0.3.4(aef1243976bb17d84e12a03235a53406)
+      '@welshman/domain': 0.16.3(077a95684992cfd39d8414e55c1f0b29)
+      '@welshman/feeds': 0.16.3(2a2cb9e7f3291cb892f7e20af4fa1b2d)
+      '@welshman/lib': 0.16.3
+      '@welshman/net': 0.16.3(@welshman/lib@0.16.3)(@welshman/store@0.16.3(@welshman/lib@0.16.3)(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4))))(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0)
+      '@welshman/signer': 0.16.3(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(@welshman/net@0.16.3(@welshman/lib@0.16.3)(@welshman/store@0.16.3(@welshman/lib@0.16.3)(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4))))(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0))(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4)))(nostr-tools@2.23.0(typescript@5.5.4))
+      '@welshman/store': 0.16.3(@welshman/lib@0.16.3)(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4)))
+      '@welshman/util': 0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4))
       fuse.js: 7.1.0
-      svelte: 4.2.19
       throttle-debounce: 5.0.2
 
-  '@welshman/content@0.13.0(nostr-tools@2.23.0(typescript@5.5.4))':
+  '@welshman/content@0.16.3(nostr-tools@2.23.0(typescript@5.5.4))':
     dependencies:
-      '@braintree/sanitize-url': 7.1.2
+      '@lezer/markdown': 1.8.3
       nostr-tools: 2.23.0(typescript@5.5.4)
 
-  '@welshman/domain@0.13.0(a5b9f0d42a14461dcbedd2152610be13)':
+  '@welshman/domain@0.16.3(077a95684992cfd39d8414e55c1f0b29)':
     dependencies:
-      '@welshman/feeds': 0.13.0(@welshman/lib@0.13.0)(@welshman/net@0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0))(@welshman/signer@0.13.0(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(@welshman/net@0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0))(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(nostr-tools@2.23.0(typescript@5.5.4)))(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))
-      '@welshman/lib': 0.13.0
-      '@welshman/net': 0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0)
-      '@welshman/signer': 0.13.0(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(@welshman/net@0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0))(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(nostr-tools@2.23.0(typescript@5.5.4))
-      '@welshman/util': 0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4))
+      '@welshman/feeds': 0.16.3(2a2cb9e7f3291cb892f7e20af4fa1b2d)
+      '@welshman/lib': 0.16.3
+      '@welshman/net': 0.16.3(@welshman/lib@0.16.3)(@welshman/store@0.16.3(@welshman/lib@0.16.3)(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4))))(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0)
+      '@welshman/signer': 0.16.3(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(@welshman/net@0.16.3(@welshman/lib@0.16.3)(@welshman/store@0.16.3(@welshman/lib@0.16.3)(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4))))(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0))(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4)))(nostr-tools@2.23.0(typescript@5.5.4))
+      '@welshman/util': 0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4))
       nostr-tools: 2.23.0(typescript@5.5.4)
 
-  '@welshman/editor@0.13.0(0459a79841e8615b6c125135825bdf1a)':
+  '@welshman/editor@0.16.3(df0aaef3fff630b3611b8ed02e385656)':
     dependencies:
       '@tiptap/core': 2.27.2(@tiptap/pm@2.27.2)
       '@tiptap/extension-code': 2.27.2(@tiptap/core@2.27.2(@tiptap/pm@2.27.2))
@@ -7688,57 +7711,59 @@ snapshots:
       '@tiptap/extension-text': 2.27.2(@tiptap/core@2.27.2(@tiptap/pm@2.27.2))
       '@tiptap/pm': 2.27.2
       '@tiptap/suggestion': 2.27.2(@tiptap/core@2.27.2(@tiptap/pm@2.27.2))(@tiptap/pm@2.27.2)
-      '@welshman/lib': 0.13.0
-      '@welshman/util': 0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4))
+      '@welshman/lib': 0.16.3
+      '@welshman/util': 0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4))
       nostr-editor: 1.1.1(@tiptap/core@2.27.2(@tiptap/pm@2.27.2))(@tiptap/extension-image@2.27.2(@tiptap/core@2.27.2(@tiptap/pm@2.27.2)))(@tiptap/extension-link@2.27.2(@tiptap/core@2.27.2(@tiptap/pm@2.27.2))(@tiptap/pm@2.27.2))(@tiptap/pm@2.27.2)(linkifyjs@4.3.2)(nostr-tools@2.23.0(typescript@5.5.4))(prosemirror-markdown@1.13.3)(prosemirror-model@1.25.4)(prosemirror-state@1.4.4)(prosemirror-view@1.41.5)(tiptap-markdown@0.8.10(@tiptap/core@2.27.2(@tiptap/pm@2.27.2)))
       nostr-tools: 2.23.0(typescript@5.5.4)
       tippy.js: 6.3.7
 
-  '@welshman/feeds@0.13.0(@welshman/lib@0.13.0)(@welshman/net@0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0))(@welshman/signer@0.13.0(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(@welshman/net@0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0))(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(nostr-tools@2.23.0(typescript@5.5.4)))(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))':
+  '@welshman/feeds@0.16.3(2a2cb9e7f3291cb892f7e20af4fa1b2d)':
     dependencies:
-      '@welshman/lib': 0.13.0
-      '@welshman/net': 0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0)
-      '@welshman/signer': 0.13.0(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(@welshman/net@0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0))(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(nostr-tools@2.23.0(typescript@5.5.4))
-      '@welshman/util': 0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4))
+      '@welshman/lib': 0.16.3
+      '@welshman/net': 0.16.3(@welshman/lib@0.16.3)(@welshman/store@0.16.3(@welshman/lib@0.16.3)(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4))))(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0)
+      '@welshman/signer': 0.16.3(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(@welshman/net@0.16.3(@welshman/lib@0.16.3)(@welshman/store@0.16.3(@welshman/lib@0.16.3)(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4))))(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0))(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4)))(nostr-tools@2.23.0(typescript@5.5.4))
+      '@welshman/store': 0.16.3(@welshman/lib@0.16.3)(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4)))
+      '@welshman/util': 0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4))
       trava: 1.2.1
 
-  '@welshman/lib@0.13.0':
+  '@welshman/lib@0.16.3':
     dependencies:
       '@scure/base': 1.2.6
       '@types/events': 3.0.3
       events: 3.3.0
 
-  '@welshman/net@0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0)':
+  '@welshman/net@0.16.3(@welshman/lib@0.16.3)(@welshman/store@0.16.3(@welshman/lib@0.16.3)(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4))))(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0)':
     dependencies:
-      '@welshman/lib': 0.13.0
-      '@welshman/util': 0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4))
+      '@welshman/lib': 0.16.3
+      '@welshman/store': 0.16.3(@welshman/lib@0.16.3)(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4)))
+      '@welshman/util': 0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4))
       events: 3.3.0
       isomorphic-ws: 5.0.0(ws@8.19.0)
     transitivePeerDependencies:
       - ws
 
-  '@welshman/signer@0.13.0(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(@welshman/net@0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0))(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(nostr-tools@2.23.0(typescript@5.5.4))':
+  '@welshman/signer@0.16.3(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(@welshman/net@0.16.3(@welshman/lib@0.16.3)(@welshman/store@0.16.3(@welshman/lib@0.16.3)(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4))))(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0))(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4)))(nostr-tools@2.23.0(typescript@5.5.4))':
     dependencies:
       '@noble/hashes': 2.4.0
-      '@welshman/lib': 0.13.0
-      '@welshman/net': 0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0)
-      '@welshman/util': 0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4))
+      '@welshman/lib': 0.16.3
+      '@welshman/net': 0.16.3(@welshman/lib@0.16.3)(@welshman/store@0.16.3(@welshman/lib@0.16.3)(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4))))(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0)
+      '@welshman/util': 0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4))
       nostr-tools: 2.23.0(typescript@5.5.4)
 
-  '@welshman/store@0.13.0(@welshman/lib@0.13.0)(@welshman/net@0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0))(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(svelte@4.2.19)':
+  '@welshman/store@0.16.3(@welshman/lib@0.16.3)(@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4)))':
     dependencies:
-      '@welshman/lib': 0.13.0
-      '@welshman/net': 0.13.0(@welshman/lib@0.13.0)(@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4)))(ws@8.19.0)
-      '@welshman/util': 0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4))
-      svelte: 4.2.19
+      '@welshman/lib': 0.16.3
+      '@welshman/util': 0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4))
 
-  '@welshman/util@0.13.0(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.13.0)(nostr-tools@2.23.0(typescript@5.5.4))':
+  '@welshman/util@0.16.3(@noble/curves@1.9.7)(@noble/hashes@2.4.0)(@welshman/lib@0.16.3)(nostr-tools@2.23.0(typescript@5.5.4))':
     dependencies:
+      '@metrichor/jmespath': 0.3.1
       '@noble/curves': 1.9.7
       '@noble/hashes': 2.4.0
       '@types/ws': 8.18.1
-      '@welshman/lib': 0.13.0
+      '@welshman/lib': 0.16.3
       js-base64: 3.9.3
+      light-bolt11-decoder: 3.2.0
       nostr-tools: 2.23.0(typescript@5.5.4)
       nostr-wasm: 0.1.0
 

@@ -60,7 +60,7 @@
 
     if (parentIds.length > 0) {
       const filters = getIdFilters(parentIds)
-      const [cached] = $app.use(Events).all(filters).get()
+      const [cached] = await $app.use(Events).all(filters).load()
 
       if (cached) return cached
 

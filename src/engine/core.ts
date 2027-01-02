@@ -147,10 +147,16 @@ export const usePlugin = <T>(Ctor: Plugin<T>) => withGetter(derived(app, $app =>
 
 export const deriveUserItem = <T>(Ctor: Plugin<DerivedPlugin<T>>): Readable<Maybe<T>> =>
   derived(app, ($app, set: (item: Maybe<T>) => void) => {
+    const plugin = $app.use(Ctor)
+    const pubkey = $app.user?.pubkey
     let previous: Maybe<T>
 
-    return $app.use(Ctor).index.$.subscribe($index => {
-      const item = $app.user ? $index.get($app.user.pubkey) : undefined
+    if (pubkey) {
+      plugin.index.read(pubkey).catch(noop)
+    }
+
+    return plugin.index.$.subscribe($index => {
+      const item = pubkey ? $index.get(pubkey) : undefined
 
       // The index is a new Map on every repository update, so dedupe or every subscriber re-fires
       if (item !== previous) {
@@ -188,11 +194,11 @@ export const zappers = usePlugin(Zappers)
 
 export const getWriteRelays = (pubkey: string) => relayLists.get().writeUrls(pubkey).get()
 
-export const profileSearch = fromApp($app => $app.use(Profiles).profileSearch)
+export const profileSearch = fromApp($app => $app.use(Profiles).getSearch())
 
-export const relaySearch = fromApp($app => $app.use(Relays).relaySearch)
+export const relaySearch = fromApp($app => $app.use(Relays).getSearch())
 
-export const topicSearch = fromApp($app => $app.use(Topics).topicSearch)
+export const topicSearch = fromApp($app => $app.use(Topics).getSearch())
 
 export const reader = <R extends BaseEventReader, W extends EventWriter<R>, Q extends EventQuery>(
   factory: KindFactory<R, W, Q>,

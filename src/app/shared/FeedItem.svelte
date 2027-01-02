@@ -8,8 +8,9 @@
     sortEventsDesc,
   } from "@welshman/util"
   import type {TrustedEvent} from "@welshman/util"
+  import {Events} from "@welshman/app"
   import type {Publication} from "@welshman/app"
-  import {onMount, setContext} from "svelte"
+  import {onMount, onDestroy, setContext} from "svelte"
   import {derived} from "svelte/store"
   import {quantify} from "src/util/misc"
   import {replyKinds} from "src/util/nostr"
@@ -19,12 +20,14 @@
   import {fly, slide} from "src/util/transition"
   import NoteMeta from "src/app/shared/NoteMeta.svelte"
   import Note from "src/app/shared/Note.svelte"
-  import {deriveEvents, events, resolveRelays} from "src/engine/core"
+  import {app, deriveEvents, resolveRelays} from "src/engine/core"
   import {getSetting, isChildOf, isEventMuted, myRequest} from "src/engine"
+
+  type GetContext = (event: TrustedEvent) => TrustedEvent[]
 
   export let note
   export let relays = []
-  export let getContext = (event: TrustedEvent) => $events.all(getReplyFilters([event])).get()
+  export let getContext: GetContext | undefined = undefined
   export let depth = 0
   export let anchor = null
   export let pinned = false
@@ -54,6 +57,48 @@
     pendingReplies = remove(publication, pendingReplies)
   }
 
+  // When no parent supplies a context map, read the note's direct replies from the repository
+  let defaultContext: TrustedEvent[] = []
+  let defaultContextKey = ""
+  let defaultContextUnsub: (() => void) | undefined
+
+  const stopDefaultContext = () => {
+    defaultContextUnsub?.()
+    defaultContextUnsub = undefined
+    defaultContextKey = ""
+  }
+
+  const readContext = (
+    target: TrustedEvent,
+    provided: GetContext | undefined,
+    contexts: TrustedEvent[],
+    key: string,
+  ) => (provided ? provided(target) : getIdOrAddress(target) === key ? contexts : [])
+
+  $: if (getContext) {
+    stopDefaultContext()
+    defaultContext = []
+  } else {
+    const key = getIdOrAddress(event)
+
+    if (key !== defaultContextKey) {
+      stopDefaultContext()
+      defaultContextKey = key
+      defaultContextUnsub = app
+        .get()
+        .use(Events)
+        .all(getReplyFilters([event]))
+        .subscribe($events => {
+          defaultContext = $events
+        })
+    }
+  }
+
+  $: eventContext = readContext(event, getContext, defaultContext, defaultContextKey)
+  $: noteContext = readContext(note, getContext, defaultContext, defaultContextKey)
+
+  onDestroy(stopDefaultContext)
+
   const replies = derived(
     [deriveEvents(getReplyFilters([event], {kinds: replyKinds})), isEventMuted],
     ([$events, $isEventMuted]) =>
@@ -71,7 +116,7 @@
         visibleReplies.push(e)
       } else if (collapsed) {
         hiddenReplies.push(e)
-      } else if (!showHiddenReplies && !getContext(event).some(spec({id: e.id}))) {
+      } else if (!showHiddenReplies && !eventContext.some(spec({id: e.id}))) {
         hiddenReplies.push(e)
       } else {
         visibleReplies.push(e)
@@ -113,7 +158,7 @@
 {#if ready}
   <div>
     {#if showMeta}
-      <NoteMeta context={getContext(note)} />
+      <NoteMeta context={noteContext} />
     {/if}
     <div class="note relative">
       {#if !showParent && !topLevel}
