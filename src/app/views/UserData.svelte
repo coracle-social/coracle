@@ -1,7 +1,6 @@
 <script lang="ts">
   import {onMount} from "svelte"
   import {formatTimestamp} from "@welshman/lib"
-  import {sortEventsDesc} from "@welshman/util"
   import {commaFormat, createScroller} from "src/util/misc"
   import Link from "src/partials/Link.svelte"
   import FlexColumn from "src/partials/FlexColumn.svelte"
@@ -9,9 +8,9 @@
   import Heading from "src/partials/Heading.svelte"
   import PersonBadgeSmall from "src/app/shared/PersonBadgeSmall.svelte"
   import {router} from "src/app/util/router"
-  import {app, relayLists} from "src/engine/core"
+  import {deriveEvents, relayLists} from "src/engine/core"
 
-  const events = sortEventsDesc($app.repository.dump())
+  const events = deriveEvents([{}])
 
   const loadMore = async () => {
     limit += 50
@@ -39,7 +38,7 @@
     <FlexColumn class="py-6 text-center">
       <h3 class="text-xl sm:h-12">Export Database</h3>
       <p class="sm:h-24">
-        Click below to download a backup of all {commaFormat(events.length)}
+        Click below to download a backup of all {commaFormat($events.length)}
         events in your database.
       </p>
       <div class="flex justify-center">
@@ -68,7 +67,7 @@
     </tr>
   </thead>
   <tbody>
-    {#each events.slice(0, limit) as event}
+    {#each $events.slice(0, limit) as event}
       <tr>
         <td class="py-1 pr-2">
           <Link

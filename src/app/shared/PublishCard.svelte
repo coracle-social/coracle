@@ -1,5 +1,6 @@
 <script lang="ts">
-  import {formatTimestamp, remove} from "@welshman/lib"
+  import {formatTimestamp, noop, remove} from "@welshman/lib"
+  import type {TrustedEvent} from "@welshman/util"
   import type {Publication} from "@welshman/app"
   import {PublishStatus, LOCAL_RELAY_URL} from "@welshman/net"
   import {app, publisher} from "src/engine/core"
@@ -27,7 +28,14 @@
 
   let expanded = false
 
-  $: event = $app.wrapManager.getRumor(publication.event.id) || publication.event
+  let rumor: TrustedEvent | undefined
+
+  $: $app.wrapManager
+    .getRumor(publication.event.id)
+    .then(e => (rumor = e))
+    .catch(noop)
+
+  $: event = rumor || publication.event
   $: pending = remove(LOCAL_RELAY_URL, $publication.getUrlsWithStatus(PublishStatus.Pending))
   $: success = remove(LOCAL_RELAY_URL, $publication.getUrlsWithStatus(PublishStatus.Success))
   $: failure = remove(LOCAL_RELAY_URL, $publication.getUrlsWithStatus(PublishStatus.Failure))

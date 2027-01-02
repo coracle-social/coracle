@@ -1,31 +1,53 @@
-import {first, nth, nthEq, uniq} from "@welshman/lib"
+import {first, nth, uniq} from "@welshman/lib"
+import type {Maybe, MaybeAsync} from "@welshman/lib"
 import {
-  Address,
   COMMENT,
+  EventRef,
   getIdAndAddress,
   getIdentifier,
+  getRelayHints,
   hexTags,
-  isRelayUrl,
   matchTags,
   outbox,
   relays,
 } from "@welshman/util"
 import type {RelaySelection, TrustedEvent} from "@welshman/util"
 import {
+  getCommentParent,
+  getCommentRoot,
   getCommentTagValues,
-  getCommentTags,
-  getReplyTagValues,
-  getReplyTags,
+  getNoteParent,
+  getNoteRoot,
 } from "@welshman/domain"
 import type {CommentWriter} from "@welshman/domain"
 
 // Ancestors
 
-export const getAncestorTags = ({kind, tags}: Pick<TrustedEvent, "kind" | "tags">) =>
-  kind === COMMENT ? getCommentTags(tags) : getReplyTags(tags)
+const getAncestorRef = (
+  event: Pick<TrustedEvent, "kind"> & Pick<TrustedEvent, "tags">,
+  scope: "roots" | "replies",
+): Maybe<EventRef> => {
+  if (event.kind === COMMENT) {
+    return scope === "roots"
+      ? getCommentRoot(event as TrustedEvent)
+      : getCommentParent(event as TrustedEvent)
+  }
 
-export const getAncestors = ({kind, tags}: Pick<TrustedEvent, "kind" | "tags">) =>
-  kind === COMMENT ? getCommentTagValues(tags) : getReplyTagValues(tags)
+  return scope === "roots"
+    ? getNoteRoot(event as TrustedEvent)
+    : getNoteParent(event as TrustedEvent)
+}
+
+export const getAncestors = (event: Pick<TrustedEvent, "kind" | "tags">) => {
+  if (event.kind === COMMENT) {
+    return getCommentTagValues(event.tags)
+  }
+
+  return {
+    roots: getNoteRoot(event as TrustedEvent)?.getIdAndAddress() ?? [],
+    replies: getNoteParent(event as TrustedEvent)?.getIdAndAddress() ?? [],
+  }
+}
 
 export const getParentIdsAndAddrs = (event: TrustedEvent) => {
   const {roots, replies} = getAncestors(event)
@@ -45,30 +67,24 @@ export const isChildOf = (child: TrustedEvent, parent: TrustedEvent) => {
 
 const ROOT_TAG_NAMES = ["K", "E", "A", "I", "P"]
 
-export type GetEvent = (id: string) => TrustedEvent | undefined
+export type GetEvent = (id: string) => MaybeAsync<Maybe<TrustedEvent>>
 
-const setDerivedRoot = (writer: CommentWriter, parent: TrustedEvent, getEvent: GetEvent) => {
-  // getReplyTags reports the root as a reply when the parent replies directly to it
-  const {roots, replies} = getReplyTags(parent.tags)
-  const ancestors = roots.length > 0 ? roots : replies
-  const eventTag = ancestors.find(nthEq(0, "e"))
-  const addressTag = ancestors.find(nthEq(0, "a"))
+const setDerivedRoot = async (writer: CommentWriter, parent: TrustedEvent, getEvent: GetEvent) => {
+  const root = getNoteRoot(parent) ?? getNoteParent(parent)
 
   // If the parent doesn't have any ancestors, it's the root itself
-  if (!eventTag && !addressTag) {
+  if (!root) {
     return writer.setRootFromEvent(parent)
   }
 
-  const address =
-    addressTag && Address.isAddress(addressTag[1]) ? Address.from(addressTag[1]) : undefined
-  const root = eventTag ? getEvent(eventTag[1]) : undefined
+  const event = root.id ? await getEvent(root.id) : undefined
 
   writer.setRoot(
     // Threads are usually homogeneous, so fall back to the parent's kind
-    address?.kind ?? root?.kind ?? parent.kind,
-    eventTag?.[1] || "",
-    address?.pubkey || root?.pubkey || eventTag?.[4] || "",
-    address?.identifier || (root && getIdentifier(root)),
+    root.kind ?? event?.kind ?? parent.kind,
+    root.id || "",
+    root.pubkey || event?.pubkey || "",
+    root.identifier || (event && getIdentifier(event)),
   )
 
   writer.rootTags = writer.rootTags.filter(t => t[1])
@@ -76,7 +92,7 @@ const setDerivedRoot = (writer: CommentWriter, parent: TrustedEvent, getEvent: G
   return writer
 }
 
-export const setCommentAncestors = (
+export const setCommentAncestors = async (
   writer: CommentWriter,
   parent: TrustedEvent,
   getEvent: GetEvent = () => undefined,
@@ -86,7 +102,7 @@ export const setCommentAncestors = (
   if (inherited.length > 0) {
     writer.rootTags = inherited
   } else {
-    setDerivedRoot(writer, parent, getEvent)
+    await setDerivedRoot(writer, parent, getEvent)
   }
 
   return writer.setParentFromEvent(parent)
@@ -96,12 +112,10 @@ export const getAncestorRelaySelections = (
   event: TrustedEvent,
   scope: "roots" | "replies",
 ): RelaySelection[] => {
-  const ancestorTags = getAncestorTags(event)[scope]
+  const ref = getAncestorRef(event, scope)
   const mentions = matchTags(hexTags("p"), event.tags)
-  const authors = ancestorTags.map(nth(3)).filter(pubkey => pubkey?.length === 64)
-  const hints = uniq(
-    [...ancestorTags, ...mentions].map(nth(2)).filter(url => url && isRelayUrl(url)),
-  )
+  const authors = ref?.pubkey ? [ref.pubkey] : []
+  const hints = uniq([...(ref?.relays ?? []), ...mentions.flatMap(getRelayHints)])
 
   return [
     ...authors.map(pubkey => outbox(pubkey, 10)),

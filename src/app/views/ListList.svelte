@@ -27,10 +27,11 @@
 
   const authors = Array.from($userFollows)
 
-  const filters = [addSinceToFilter({kinds: EDITABLE_LIST_KINDS, authors})]
-
-  resolveRelays(authors.map(pk => outbox(pk)))
-    .then(relays => myLoad({skipCache: true, relays, filters}))
+  addSinceToFilter({kinds: EDITABLE_LIST_KINDS, authors})
+    .then(async filters => {
+      const relays = await resolveRelays(authors.map(pk => outbox(pk)))
+      await myLoad({skipCache: true, relays, filters: [filters]})
+    })
     .catch(noop)
 
   $: otherLists = $listSearch

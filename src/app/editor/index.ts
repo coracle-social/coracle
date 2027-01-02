@@ -8,7 +8,7 @@ import {BlossomServerLists} from "@welshman/app"
 import {Editor, MentionSuggestion, WelshmanExtension, editorProps} from "@welshman/editor"
 import {showWarning} from "src/partials/Toast.svelte"
 import {ensureProto} from "src/util/misc"
-import {app, appConfig, profiles, relayLists} from "src/engine/core"
+import {app, appConfig, profileSearch, relayLists} from "src/engine/core"
 import {env} from "src/engine/env"
 import {uploadFile} from "src/engine/commands"
 import {MentionNodeView} from "./MentionNodeView"
@@ -119,7 +119,8 @@ export const makeEditor = ({
                 return [
                   MentionSuggestion({
                     editor: (this as any).editor,
-                    search: (term: string) => get(profiles.get().profileSearch).searchValues(term),
+                    search: (term: string, signal: AbortSignal) =>
+                      get(profileSearch).searchValuesAsync(term, signal),
                     getRelays: (pubkey: string) =>
                       relayLists.get().writeUrls(pubkey).get().slice(0, appConfig.relayLimit),
                     createSuggestion: (value: string) => {

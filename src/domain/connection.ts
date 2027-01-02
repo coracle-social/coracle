@@ -21,7 +21,7 @@ const pendingStatuses = [
   AuthStatus.PendingResponse,
 ]
 
-const failureStatuses = [AuthStatus.DeniedSignature, AuthStatus.Forbidden]
+const failureStatuses = [AuthStatus.Declined, AuthStatus.DeniedSignature, AuthStatus.Forbidden]
 
 export enum ConnectionType {
   Connected,

@@ -1,6 +1,7 @@
 <script lang="ts">
   import {makeListFeed} from "@welshman/feeds"
-  import {events, profiles} from "src/engine/core"
+  import {app, profiles} from "src/engine/core"
+  import {Lists} from "src/engine/plugins"
   import Link from "src/partials/Link.svelte"
   import SearchSelect from "src/partials/SearchSelect.svelte"
   import {listSearch} from "src/engine"
@@ -12,7 +13,7 @@
   const onAddressesChange = addresses => onChange(makeListFeed({addresses}))
 
   const displayAddress = address => {
-    const event = $events.one(address).get()
+    const event = app.get().use(Lists).get(address)?.event
 
     return event
       ? `${$listSearch.displayValue(address)} by ${$profiles.display(event.pubkey).get()}`

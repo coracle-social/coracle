@@ -6,8 +6,8 @@ import {call, noop, on, sortBy, spec} from "@welshman/lib"
 import type {Maybe} from "@welshman/lib"
 import {FOLLOWS, MESSAGING_RELAYS, MUTES, PROFILE, RELAYS, verifiedSymbol} from "@welshman/util"
 import type {Handle, TrustedEvent} from "@welshman/util"
-import {withGetter} from "@welshman/store"
-import type {RepositoryUpdate, WrapItem} from "@welshman/net"
+import {MemoryRepository, withGetter} from "@welshman/store"
+import type {RepositoryUpdate, WrapItem} from "@welshman/store"
 import {Relay, Zapper} from "@welshman/domain"
 import type {RelayInfo, ZapperValues} from "@welshman/domain"
 import {FollowLists, Handles, Plaintext, Relays, Zappers} from "@welshman/app"
@@ -230,6 +230,7 @@ export class Storage {
   private pendingWrites = new Set<string>()
   private pendingDeletes = new Set<string>()
   private flushTimeout: Maybe<ReturnType<typeof setTimeout>>
+  private flushing: Promise<void> = Promise.resolve()
   private pruning = false
 
   private flushers: (() => void)[] = []
@@ -240,12 +241,11 @@ export class Storage {
   }
 
   cleanup = () => {
-    this.flush()
-
     this.stopped = true
     this.timeouts.forEach(clearTimeout)
+    const flushed = this.flush()
     this.unsubscribers.forEach(call)
-    this.destroyed = this.db.destroy()
+    this.destroyed = flushed.then(() => this.db.destroy())
   }
 
   clear = async () => {
@@ -318,19 +318,28 @@ export class Storage {
       item.event[verifiedSymbol] = true
     }
 
-    this.app.repository.load(items.map(item => item.event))
+    const events = items.map(item => item.event)
+
+    if (this.app.repository instanceof MemoryRepository) {
+      this.app.repository.load(events)
+    } else {
+      await Promise.all(events.map(event => this.app.repository.publish(event)))
+    }
 
     const relaysById = new Map<string, Set<string>>()
+    const stored = await Promise.all(items.map(({id}) => this.app.repository.getEvent(id)))
 
-    for (const {id, relays} of items) {
-      if (this.app.repository.getEvent(id)) {
+    for (let i = 0; i < items.length; i++) {
+      const {id, relays} = items[i]
+
+      if (stored[i]) {
         relaysById.set(id, new Set(relays))
       } else {
         stale.push(id)
       }
     }
 
-    this.app.tracker.load(relaysById)
+    this.app.repository.tracker.load(relaysById)
 
     this.eventCount = items.length - stale.length
 
@@ -362,12 +371,12 @@ export class Storage {
       }
     }
 
-    this.app.tracker.on("add", onChange)
-    this.app.tracker.on("remove", onChange)
+    this.app.repository.tracker.on("add", onChange)
+    this.app.repository.tracker.on("remove", onChange)
 
     return () => {
-      this.app.tracker.off("add", onChange)
-      this.app.tracker.off("remove", onChange)
+      this.app.repository.tracker.off("add", onChange)
+      this.app.repository.tracker.off("remove", onChange)
     }
   }
 
@@ -378,8 +387,10 @@ export class Storage {
   }
 
   flush = () => {
-    this.flushEvents()
+    const flushed = this.flushing.then(() => this.flushEvents()).catch(onWriteError)
+    this.flushing = flushed
     this.flushers.forEach(call)
+    return flushed
   }
 
   private buffered = <T>(write: (items: T[]) => void) => {
@@ -409,7 +420,7 @@ export class Storage {
     }
   }
 
-  private flushEvents = () => {
+  private flushEvents = async () => {
     if (this.flushTimeout !== undefined) {
       clearTimeout(this.flushTimeout)
       this.flushTimeout = undefined
@@ -428,21 +439,27 @@ export class Storage {
     const table = this.db.table<EventItem>("events")
     const rankEvent = this.makeRankEvent()
     const items: EventItem[] = []
+    const stored = await Promise.all(writes.map(id => this.app.repository.getEvent(id)))
 
-    for (const id of writes) {
-      const event = this.app.repository.getEvent(id)
+    for (let i = 0; i < writes.length; i++) {
+      const id = writes[i]
+      const event = stored[i]
 
-      if (event && rankEvent(event) > 0) {
-        items.push({id, event, relays: Array.from(this.app.tracker.getRelays(id))})
+      if (event && rankEvent(event) > 0 && !this.pendingDeletes.has(id)) {
+        items.push({
+          id,
+          event,
+          relays: Array.from(this.app.repository.tracker.getRelays(id)),
+        })
       }
     }
 
     if (items.length > 0) {
-      table.bulkPut(items).catch(onWriteError)
+      await table.bulkPut(items).catch(onWriteError)
     }
 
     if (deletes.length > 0) {
-      table.bulkDelete(deletes).catch(onWriteError)
+      await table.bulkDelete(deletes).catch(onWriteError)
     }
 
     this.eventCount = this.eventCount + items.length - deletes.length

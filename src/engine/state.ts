@@ -145,17 +145,19 @@ export const ensureMessagePlaintext = async (e: TrustedEvent) => {
 
 export const deriveRelaysForEvent = (event: TrustedEvent) =>
   fromApp($app => {
-    const urls = new Set(remove(LOCAL_RELAY_URL, Array.from($app.tracker.getRelays(event.id))))
+    const urls = new Set(
+      remove(LOCAL_RELAY_URL, Array.from($app.repository.tracker.getRelays(event.id))),
+    )
 
     return readable(urls, set => {
       const unsubscribers = [
-        on($app.tracker, "add", (id: string, url: string) => {
+        on($app.repository.tracker, "add", (id: string, url: string) => {
           if (id === event.id && url !== LOCAL_RELAY_URL) {
             urls.add(url)
             set(urls)
           }
         }),
-        on($app.tracker, "remove", (id: string, url: string) => {
+        on($app.repository.tracker, "remove", (id: string, url: string) => {
           if (id === event.id && url !== LOCAL_RELAY_URL) {
             urls.delete(url)
             set(urls)
@@ -463,7 +465,7 @@ export const hasNewMessages = derived(channels, $channels => $channels.some(chan
 
 // Lists
 
-export const lists = fromApp($app => $app.use(Lists).all.$)
+export const lists = fromApp($app => $app.use(Lists).projectAll(identity))
 
 export const userLists = derived(
   [lists, pubkey],
@@ -481,7 +483,7 @@ export const listSearch = derived(lists, $lists => makeUserListSearch($lists))
 // Keyed by address by the plugin, so a feed only ever appears once regardless of how many
 // versions of it have been seen
 export const savedFeeds = fromApp($app =>
-  derived($app.use(Feeds).all.$, $feeds => $feeds.map(feedFromReader)),
+  $app.use(Feeds).projectAll($feeds => $feeds.map(feedFromReader)),
 )
 
 export const userFeeds = derived(
@@ -501,7 +503,7 @@ export const defaultFeed = derived([userFollows, userFeeds], ([$userFollows, $us
   return makeFeed({definition})
 })
 
-export const feedFavorites = fromApp($app => $app.use(FeedLists).all.$)
+export const feedFavorites = fromApp($app => $app.use(FeedLists).projectAll(identity))
 
 export const feedFavoritesByAddress = withGetter(
   derived(feedFavorites, $feedFavorites => {
@@ -561,7 +563,7 @@ export const makeFeedSearch = (feeds: PublishedFeed[]) => {
 
 export const feedSearch = derived(savedFeeds, $feeds => makeFeedSearch($feeds))
 
-export const listFeeds = fromApp($app => $app.use(ListFeeds).all.$)
+export const listFeeds = fromApp($app => $app.use(ListFeeds).projectAll(identity))
 
 export const userListFeeds = derived(
   [listFeeds, pubkey],
@@ -678,7 +680,7 @@ const withCache = ({skipCache, ...options}: MyRequestOptions): RequestOptions =>
 
 export const myRequest = (options: MyRequestOptions) => network.get().request(withCache(options))
 
-export const myLoad = (options: MyRequestOptions) => network.get().loadLenient(withCache(options))
+export const myLoad = (options: MyRequestOptions) => network.get().load(withCache(options))
 
 export const sign = (
   template,

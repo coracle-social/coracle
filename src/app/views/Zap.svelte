@@ -1,5 +1,5 @@
 <script lang="ts">
-  import {noop, nth, sum} from "@welshman/lib"
+  import {anySignal, noop, nth, sum} from "@welshman/lib"
   import {Nip01Signer} from "@welshman/signer"
   import type {ISigner} from "@welshman/signer"
   import {Router} from "@welshman/app"
@@ -54,7 +54,7 @@
     const percent = getSetting("platform_zap_split") as number
     const platformSplit = makeZapSplit(env.PLATFORM_PUBKEY, "", percent * totalWeight)
     const signer = anonymous ? Nip01Signer.ephemeral() : $app.user?.signer
-    const event = id ? $app.repository.getEvent(id) : undefined
+    const event = id ? await $app.repository.getEvent(id) : undefined
 
     if (!signer) {
       return showWarning("Failed to zap: you are not signed in")
@@ -69,7 +69,7 @@
 
       for (const [, pubkey, relayHint, weightString] of [...splits, platformSplit]) {
         const weight = parseFloat(weightString)
-        const msats = Math.round(1000 * amount * (weight / totalWeight))
+        const msats = Math.round(amount * (weight / totalWeight)) * 1000
         const zapper = await $zappers.loadForPubkey(pubkey).catch(noop)
 
         if (msats === 0) {
@@ -131,7 +131,7 @@
               network.get().request({
                 filters,
                 relays,
-                signal: AbortSignal.any([AbortSignal.timeout(8000), ctrl.signal]),
+                signal: anySignal([AbortSignal.timeout(8000), ctrl.signal]),
                 onEvent: () => ctrl.abort(),
                 onClose: resolve,
               }),

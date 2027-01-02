@@ -64,9 +64,9 @@ const withUser =
     return $user ? fn($user) : undefined
   }
 
-export const addSinceToFilter = (filter: Filter, overlap = int(HOUR)) => {
+export const addSinceToFilter = async (filter: Filter, overlap = int(HOUR)) => {
   const limit = 50
-  const events = app.get().repository.query([{...filter, limit}])
+  const events = await app.get().repository.query([{...filter, limit}])
 
   // If we only have a few events, it won't hurt to re-fetch everything. This can happen when
   // we fetch notifications with a limit of 1, giving us just a handful of events without pulling
@@ -94,7 +94,7 @@ export const pullConservatively = async ({relays: urls, filters}: AppSyncOpts) =
   // Since pulling from relays without negentropy is expensive, limit how many
   // duplicates we repeatedly download
   if (dumb.length > 0) {
-    const events = sortBy(e => -e.created_at, app.get().repository.query(filters))
+    const events = sortBy(e => -e.created_at, await app.get().repository.query(filters))
 
     if (events.length > 100) {
       filters = filters.map(assoc("since", events[100]!.created_at))
@@ -126,7 +126,7 @@ export const deriveEvent = (idOrAddress: string, {relays: hints = []}: DeriveEve
       limit: Math.max(hints.length, appConfig.relayLimit),
     })
 
-    await network.get().loadLenient({filters, relays: urls})
+    await network.get().load({filters, relays: urls})
   }
 
   // `Events.one` reads through the repository with `includeDeleted: true`, and its own
@@ -217,7 +217,7 @@ export const loadNotifications = withUser(async $user => {
 
   return pullConservatively({
     relays: await resolveRelays([userInbox()]),
-    filters: [addSinceToFilter(filter, int(WEEK))],
+    filters: [await addSinceToFilter(filter, int(WEEK))],
   })
 })
 
@@ -226,29 +226,29 @@ export const listenForNotifications = withUser(async $user => {
   const urls = await resolveRelays([userInbox()])
 
   // Left open on purpose; the Network plugin aborts it when the app is torn down
-  network.get().request({relays: urls, filters: [addSinceToFilter(filter)]})
+  network.get().request({relays: urls, filters: [await addSinceToFilter(filter)]})
 })
 
 // Other user data
 
 export const loadLabels = async (authors: string[]) =>
-  network.get().loadLenient({
+  network.get().load({
     relays: await resolveRelays(authors.map(author => outbox(author))),
-    filters: [addSinceToFilter({kinds: [LABEL], authors, "#L": ["#t"]})],
+    filters: [await addSinceToFilter({kinds: [LABEL], authors, "#L": ["#t"]})],
   })
 
 export const loadDeletes = withUser(async $user =>
-  network.get().loadLenient({
+  network.get().load({
     relays: await resolveRelays([userOutbox()]),
-    filters: [addSinceToFilter({kinds: [DELETE], authors: [$user.pubkey]})],
+    filters: [await addSinceToFilter({kinds: [DELETE], authors: [$user.pubkey]})],
   }),
 )
 
 export const loadFeedsAndLists = withUser(async $user =>
-  network.get().loadLenient({
+  network.get().load({
     relays: await resolveRelays([userOutbox()]),
     filters: [
-      addSinceToFilter({
+      await addSinceToFilter({
         kinds: [FEED, FEEDS, NAMED_BOOKMARKS, RELAY_FEEDS, ...CUSTOM_LIST_KINDS],
         authors: [$user.pubkey],
       }),

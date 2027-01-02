@@ -1,4 +1,4 @@
-import {Address, BOOKMARKS, NAMED_BOOKMARKS, getAddress} from "@welshman/util"
+import {Address, BOOKMARKS, NAMED_BOOKMARKS, getAddress, getIdFilters} from "@welshman/util"
 import type {TrustedEvent} from "@welshman/util"
 import {BookmarkList} from "@welshman/domain"
 import type {BookmarkListReader, BookmarkListWriter} from "@welshman/domain"
@@ -20,18 +20,20 @@ const hasEntries = (event: TrustedEvent) => event.tags.length > 1
 export class Lists extends DerivedPlugin<PublishedUserList> {
   constructor(app: IApp) {
     super(app, {
+      name: "coracleLists",
       filters: [{kinds: EDITABLE_LIST_KINDS}],
+      getFilters: getIdFilters,
       eventToItem: (event: TrustedEvent) => (hasEntries(event) ? readUserList(event) : undefined),
       getKey: list => getAddress(list.event),
     })
   }
 
-  fetch(address: string, relayHints: string[] = []) {
-    const {kind, pubkey, identifier} = Address.from(address)
+  fetch(address: string, relayHints: string[] = [], onEose?: (url: string) => void) {
+    const {kind, pubkey, identifier = ""} = Address.from(address)
 
     return this.app
       .use(Network)
-      .loadUsingOutbox(pubkey, {kinds: [kind], "#d": [identifier]}, relayHints)
+      .loadUsingOutbox(pubkey, {kinds: [kind], "#d": [identifier]}, relayHints, onEose)
   }
 }
 
@@ -41,19 +43,21 @@ export class Lists extends DerivedPlugin<PublishedUserList> {
 export class ListFeeds extends DerivedPlugin<PublishedListFeed> {
   constructor(app: IApp) {
     super(app, {
+      name: "coracleListFeeds",
       filters: [{kinds: [NAMED_BOOKMARKS]}],
+      getFilters: getIdFilters,
       eventToItem: async (event: TrustedEvent) =>
         hasEntries(event) ? mapListToFeed(await readUserList(event)) : undefined,
       getKey: feed => getAddress(feed.event),
     })
   }
 
-  fetch(address: string, relayHints: string[] = []) {
-    const {pubkey, identifier} = Address.from(address)
+  fetch(address: string, relayHints: string[] = [], onEose?: (url: string) => void) {
+    const {pubkey, identifier = ""} = Address.from(address)
 
     return this.app
       .use(Network)
-      .loadUsingOutbox(pubkey, {kinds: [NAMED_BOOKMARKS], "#d": [identifier]}, relayHints)
+      .loadUsingOutbox(pubkey, {kinds: [NAMED_BOOKMARKS], "#d": [identifier]}, relayHints, onEose)
   }
 }
 
@@ -64,14 +68,16 @@ export class ListFeeds extends DerivedPlugin<PublishedListFeed> {
 export class RelayFeedLists extends DerivedPlugin<UserListReader> {
   constructor(app: IApp) {
     super(app, {
+      name: "coracleRelayFeedLists",
       filters: [{kinds: [RELAY_FEEDS]}],
+      getFilters: authors => [{kinds: [RELAY_FEEDS], authors}],
       eventToItem: app.use(Domain).reader(userListKind(RELAY_FEEDS)),
       getKey: list => list.author(),
     })
   }
 
-  fetch(pubkey: string, relayHints: string[] = []) {
-    return this.app.use(Network).loadUsingOutbox(pubkey, {kinds: [RELAY_FEEDS]}, relayHints)
+  fetch(pubkey: string, relayHints: string[] = [], onEose?: (url: string) => void) {
+    return this.app.use(Network).loadUsingOutbox(pubkey, {kinds: [RELAY_FEEDS]}, relayHints, onEose)
   }
 }
 
@@ -82,14 +88,16 @@ export class RelayFeedLists extends DerivedPlugin<UserListReader> {
 export class BookmarkLists extends DerivedPlugin<BookmarkListReader> {
   constructor(app: IApp) {
     super(app, {
+      name: "coracleBookmarkLists",
       filters: [{kinds: [BOOKMARKS]}],
+      getFilters: authors => [{kinds: [BOOKMARKS], authors}],
       eventToItem: app.use(Domain).reader(BookmarkList),
       getKey: list => list.author(),
     })
   }
 
-  fetch(pubkey: string, relayHints: string[] = []) {
-    return this.app.use(Network).loadUsingOutbox(pubkey, {kinds: [BOOKMARKS]}, relayHints)
+  fetch(pubkey: string, relayHints: string[] = [], onEose?: (url: string) => void) {
+    return this.app.use(Network).loadUsingOutbox(pubkey, {kinds: [BOOKMARKS]}, relayHints, onEose)
   }
 
   update = async (fn: (writer: BookmarkListWriter) => void) => {

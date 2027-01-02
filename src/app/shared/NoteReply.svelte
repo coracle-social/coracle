@@ -96,10 +96,8 @@
 
     if (!skipNsecWarning && content.match(/\bnsec1.+/)) return nsecWarning.set(true)
 
-    const eventWriter = setCommentAncestors(
-      writer(Comment),
-      parent,
-      $app.repository.getEvent,
+    const eventWriter = (
+      await setCommentAncestors(writer(Comment), parent, $app.repository.getEvent)
     ).setContent(content)
 
     eventWriter.addTags(...editor.storage.nostr.getEditorTags(), ...getClientTags())

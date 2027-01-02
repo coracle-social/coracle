@@ -48,11 +48,9 @@
           }
         }
 
-        for (const event of newEvents) {
-          if (isSignedEvent(event)) {
-            $app.repository.publish(event)
-          }
-        }
+        await Promise.all(
+          newEvents.filter(isSignedEvent).map(event => $app.repository.publish(event)),
+        )
 
         showInfo("Import complete!")
 

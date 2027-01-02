@@ -52,7 +52,10 @@
     if (!userPubkey) return
 
     const filename = $profiles.get(userPubkey)?.nip05() || userPubkey.slice(0, 16)
-    const events = Array.from($app.repository.query([userOnly ? {authors: [userPubkey]} : {}]))
+    const events = await $app.repository.query([userOnly ? {authors: [userPubkey]} : {}], {
+      includeDeleted: true,
+      includeExpired: true,
+    })
     const jsonl = events
       .filter(e => e.sig)
       .map(e => JSON.stringify(e))

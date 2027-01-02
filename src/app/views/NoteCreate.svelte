@@ -1,6 +1,6 @@
 <script lang="ts">
   import {onMount} from "svelte"
-  import {last, dateToSeconds, now, randomId} from "@welshman/lib"
+  import {anySignal, last, dateToSeconds, now, randomId} from "@welshman/lib"
   import {own, hash, stamp} from "@welshman/util"
   import type {TrustedEvent} from "@welshman/util"
   import {
@@ -208,7 +208,7 @@
 
       await network.get().request({
         relays: env.DVM_RELAYS,
-        signal: AbortSignal.any([abortController.signal, AbortSignal.timeout(30_000)]),
+        signal: anySignal([abortController.signal, AbortSignal.timeout(30_000)]),
         filters: [{kinds: [dvmEvent.kind + 1000, 7000], since: now() - 30, "#e": [dvmEvent.id]}],
         onEvent: (event: TrustedEvent, url: string) => {
           if (event.kind === 7000) {

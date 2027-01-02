@@ -12,7 +12,7 @@
     Address,
   } from "@welshman/util"
   import type {TrustedEvent} from "@welshman/util"
-  import {app, events, resolveRelays} from "src/engine/core"
+  import {app, resolveRelays} from "src/engine/core"
   import {onMount} from "svelte"
   import {createScroller} from "src/util/misc"
   import {fly} from "src/util/transition"
@@ -39,8 +39,10 @@
 
   const editFeed = address => router.at("feeds").of(address).open()
 
-  const loadFeeds = batch(300, (addresseses: string[][]) => {
-    const addresses = flatten(addresseses).filter(a => !$events.one(a).get())
+  const loadFeeds = batch(300, async (addresseses: string[][]) => {
+    const candidates = uniq(flatten(addresseses))
+    const cached = await Promise.all(candidates.map(a => $app.repository.getEvent(a)))
+    const addresses = candidates.filter((_, i) => !cached[i])
     const pubkeys = uniq(addresses.map(a => Address.from(a).pubkey))
 
     if (addresses.length > 0) {
@@ -72,14 +74,11 @@
     .filter(address => !initialAddrs.has(address))
     .slice(0, limit)
 
-  resolveRelays(authors.map(pk => outbox(pk)))
-    .then(relays =>
-      myLoad({
-        skipCache: true,
-        relays,
-        filters: [addSinceToFilter({kinds: [FEED, FEEDS, NAMED_BOOKMARKS], authors})],
-      }),
-    )
+  addSinceToFilter({kinds: [FEED, FEEDS, NAMED_BOOKMARKS], authors})
+    .then(async filters => {
+      const relays = await resolveRelays(authors.map(pk => outbox(pk)))
+      await myLoad({skipCache: true, relays, filters: [filters]})
+    })
     .catch(noop)
 
   onMount(() => {

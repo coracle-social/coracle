@@ -15,7 +15,9 @@
   let element
   let limit = 10
 
-  const profilesByPubkey = fromApp($app => $app.use(Profiles).index.$)
+  const profilesByPubkey = fromApp($app =>
+    $app.use(Profiles).projectAll($profiles => new Map($profiles.map(p => [p.author(), p]))),
+  )
   const wotScores = fromApp($app => $app.use(Wot).scores(WotScope.Follows).$)
 
   const loadMore = async () => {

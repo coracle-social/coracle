@@ -2,13 +2,13 @@ import {writable, get} from "svelte/store"
 import {noop, uniq} from "@welshman/lib"
 import {FEEDS, Address, APP_DATA, getIdFilters, outbox, userOutbox} from "@welshman/util"
 import {
+  BlockedRelayLists,
   BlossomServerLists,
   FollowLists,
   MessagingRelayLists,
   MuteLists,
   Profiles,
   RelayLists,
-  Wot,
 } from "@welshman/app"
 import {app, resolveRelays} from "src/engine/core"
 import {appDataKeys} from "src/util/nostr"
@@ -56,11 +56,12 @@ export const loadUserData = async () => {
   await $app.use(RelayLists).load($pubkey).catch(noop)
 
   // Load other crucial user data
-  await Promise.all([
+  const [$follows] = await Promise.all([
+    $app.use(FollowLists).load($pubkey).catch(noop),
     $app.use(MessagingRelayLists).load($pubkey).catch(noop),
     $app.use(BlossomServerLists).load($pubkey).catch(noop),
+    $app.use(BlockedRelayLists).load($pubkey).catch(noop),
     $app.use(Profiles).load($pubkey).catch(noop),
-    $app.use(FollowLists).load($pubkey).catch(noop),
     $app.use(MuteLists).load($pubkey).catch(noop),
   ])
 
@@ -88,7 +89,7 @@ export const loadUserData = async () => {
     .catch(noop)
 
   // Load enough to figure out web of trust
-  loadPubkeys($app.use(Wot).follows($pubkey).get())
+  loadPubkeys($follows?.pubkeys() ?? [])
 
   // Load our platform pubkey so we can zap it
   loadPubkeys([env.PLATFORM_PUBKEY])
